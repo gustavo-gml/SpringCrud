@@ -31,8 +31,8 @@
 						<td></td>
 						<td></td>
 						<td>
-							<a class="btn btn-primary">Alterar</a>
-							<a class="btn btn-danger">Excluir</a>			
+							<a class="btn btn-primary" th:href="@{/users/update/{id}(id=${user.id})}">Alterar</a>
+							<a class="btn btn-danger"  th:href="@{/users/delete/{id}(id=${user.id})}">Excluir</a>			
 						</td>
 					</tr>
 				</tbody>

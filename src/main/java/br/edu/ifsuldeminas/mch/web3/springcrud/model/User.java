@@ -31,9 +31,6 @@ public class User {
 	
 	public void setId(Integer id) {
 		this.id = id;
-		setName("");
-		setGender("");
-		setEmail("");
 	}
 	
 	public String getName() {

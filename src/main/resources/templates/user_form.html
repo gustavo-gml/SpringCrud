@@ -11,19 +11,23 @@
 <body>
 	<div class="container my-2">
 		<h2>Usuário</h2>
-		<form action="#" method="POST">
-			<input type="hidden" id="id">
+		<form action="#" method="POST"
+		th:action="@{/users/save}"
+		th:object="${usuario}">
+		
+			<input type="hidden" id="id" th:field="*{id}">
 			
-			<input type="text" placeholder="Nome" class="form-control mb-4 col-4"> 
+			<input type="text" placeholder="Nome" class="form-control mb-4 col-4" th:field="*{name}"> 
 			
-			<input type="text" placeholder="Email" class="form-control mb-4 col-4">
+			<input type="text" placeholder="Gênero" class="form-control mb-4 col-4" th:field="*{gender}">
 			
-			<input type="text" placeholder="Gênero" class="form-control mb-4 col-4">
+			<input type="text" placeholder="Email" class="form-control mb-4 col-4" th:field="*{email}">
+			
 			
 			<button type="submit" class="btn btn-info col-2">Salvar</button>
 		</form>
 		<hr>
-		<a>Usuários</a>
+		<a class="btn btn-secondary" th:href="@{/users}">Usuários</a>
 	</div>
 </body>
 </html>

@@ -1,11 +1,15 @@
 package br.edu.ifsuldeminas.mch.web3.springcrud.controller;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import br.edu.ifsuldeminas.mch.web3.springcrud.model.User;
 import br.edu.ifsuldeminas.mch.web3.springcrud.repos.UserRepository;
@@ -28,7 +32,54 @@ public class UserController {
 	}
 	
 	@GetMapping("/users/form")
-	public String userForm() {
+	public String userForm(@ModelAttribute("usuario") User user)
+	{
 		return "user_form";
+	}
+	
+	@PostMapping("/users/save")
+	public String userSave(@ModelAttribute("usuario") User user) {
+		
+		userRepo.save(user);
+		
+		return "redirect:/users";
+	}
+	
+	@GetMapping("/users/update/{id}") //path variable
+	public String userUpdate(@PathVariable("id") Integer id, Model model) {
+		
+		Optional<User> userOpt = userRepo.findById(id); //Optional é uma forma de mitigar null pointers
+		
+		
+		User user = null;
+		if(userOpt.isPresent()) {
+			user = userOpt.get();
+		} else {
+			throw new IllegalArgumentException("Id de usuário invalido");
+		}
+			
+		model.addAttribute("usuario", user);
+			
+		return "user_form";
+	}
+	
+	@GetMapping("/users/delete/{id}")
+	public String userDelete(@PathVariable("id") Integer id) {
+		
+		
+Optional<User> userOpt = userRepo.findById(id); //Optional é uma forma de mitigar null pointers
+		
+		
+		User user = null;
+		if(userOpt.isPresent()) {
+			user = userOpt.get();
+		} else {
+			throw new IllegalArgumentException("Id de usuário invalido");
+		}
+		
+		userRepo.delete(user);
+		
+
+		return "redirect:/users";
 	}
 }

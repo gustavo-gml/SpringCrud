@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import br.edu.ifsuldeminas.mch.web3.springcrud.model.User;
 import br.edu.ifsuldeminas.mch.web3.springcrud.repos.UserRepository;
+import jakarta.validation.Valid;
 
 //O controller precisa ser um servlet, mas o spring da um jeitinho de fazer acontecer
 
@@ -37,9 +39,12 @@ public class UserController {
 		return "user_form";
 	}
 	
-	@PostMapping("/users/save")
-	public String userSave(@ModelAttribute("usuario") User user) {
+	@PostMapping("/users/save") //valid roda as validações do model
+	public String userSave(@Valid @ModelAttribute("usuario") User user, BindingResult bindingResult) { //bindingresult vai como uma expressão do timeleaf
 		
+		if (bindingResult.hasErrors()) {
+			return "user_form";
+		}
 		userRepo.save(user);
 		
 		return "redirect:/users";

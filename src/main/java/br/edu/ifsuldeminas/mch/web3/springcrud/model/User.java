@@ -1,10 +1,15 @@
 package br.edu.ifsuldeminas.mch.web3.springcrud.model;
 
+
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name = "usuarios") 
@@ -14,10 +19,20 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer id;
 	
+	@NotBlank(message = "Nome do usuário não pode ser vazio.")
 	private String name;
+	
+	@NotBlank(message = "Gênero do usuário não pode ser vazio.")
+	//@Length(min = 1, max = 1, message ="Gênero deve ter apenas um caractere.")
+	@Pattern(regexp = "(M|F)$" , message = "Gênero aceita apenas 'M' ou 'F'.")
 	private String gender;
+	
+	@NotBlank(message = "Email do usuário não pode ser vazio.")
+	@Email(message = "Email inválido.")
 	private String email;
+	
 	//@transient não passa para o banco
+
 	public User() {
 		setId(0);
 	}

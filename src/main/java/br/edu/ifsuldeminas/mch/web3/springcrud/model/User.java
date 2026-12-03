@@ -6,7 +6,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -31,6 +33,10 @@ public class User {
 	@Email(message = "Email inválido.")
 	private String email;
 	
+	@Valid
+	@OneToOne(optional = false) //lista se for onetomany
+	private Addres address;
+	
 	//@transient não passa para o banco
 
 	public User() {
@@ -40,6 +46,12 @@ public class User {
 		setId(id);
 	}
 	
+	public Addres getAddress() {
+		return address;
+	}
+	public void setAddress(Addres address) {
+		this.address = address;
+	}
 	public Integer getId() {
 		return id;
 	}

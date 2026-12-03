@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import br.edu.ifsuldeminas.mch.web3.springcrud.model.User;
+import br.edu.ifsuldeminas.mch.web3.springcrud.repos.AddressRepository;
 import br.edu.ifsuldeminas.mch.web3.springcrud.repos.UserRepository;
 import jakarta.validation.Valid;
 
@@ -23,6 +24,9 @@ public class UserController {
 	
 	@Autowired
 	private UserRepository userRepo;
+	
+	@Autowired
+	private AddressRepository addresRepo;
 	
 	//E se o mapeamento for duplicado ? Eclipse avisa 
 	@GetMapping("/users") //simplificação, o metodo e a url na mesma linha
@@ -45,6 +49,8 @@ public class UserController {
 		if (bindingResult.hasErrors()) {
 			return "user_form";
 		}
+		
+		addresRepo.save(user.getAddress());
 		userRepo.save(user);
 		
 		return "redirect:/users";

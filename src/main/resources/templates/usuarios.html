@@ -28,7 +28,9 @@
 						<td th:text="${user.name}" ></td>
 						<td th:text="${user.email}" ></td>
 						<td th:text="${user.gender}" ></td>
-						<td></td>
+						
+					
+						<td th:text="${user.address.place + ', nº ' + user.address.number}"></td>
 						<td>
 							<a class="btn btn-primary" th:href="@{/users/update/{id}(id=${user.id})}">Alterar</a>
 							<a class="btn btn-danger"  th:href="@{/users/delete/{id}(id=${user.id})}">Excluir</a>			

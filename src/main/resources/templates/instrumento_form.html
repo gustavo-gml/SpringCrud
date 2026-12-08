@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+	<div th:replace="~{cabecalho :: head}"></div>
+	<title>Crud Manager - Instrumento</title>
+</head>
+<body>
+	<div class="container my-2">
+		<h2>Instrumento</h2>
+		<form action="#" method="POST"
+		      th:action="@{/instruments/save}"
+		      th:object="${instrument}">
+
+			<input type="hidden" id="id" th:field="*{id}">
+
+			<span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger"></span>
+			<input type="text" placeholder="Nome (ex: Stratocaster)" class="form-control mb-4 col-4" th:field="*{name}">
+
+			<span th:if="${#fields.hasErrors('brand')}" th:errors="*{brand}" class="text-danger"></span>
+			<input type="text" placeholder="Marca (ex: Fender)" class="form-control mb-4 col-4" th:field="*{brand}">
+
+			<span th:if="${#fields.hasErrors('category')}" th:errors="*{category}" class="text-danger"></span>
+			<input type="text" placeholder="Categoria (ex: Cordas)" class="form-control mb-4 col-4" th:field="*{category}">
+
+			<span th:if="${#fields.hasErrors('conservationState')}" th:errors="*{conservationState}" class="text-danger"></span>
+			<input type="text" placeholder="Estado de Conservação (ex: Novo / Usado)" class="form-control mb-4 col-4" th:field="*{conservationState}">
+
+			<button type="submit" class="btn btn-info col-2">Salvar</button>
+		</form>
+		<hr>
+		<a class="btn btn-secondary" th:href="@{/instruments}">Voltar para Instrumentos</a>
+	</div>
+</body>
+</html>

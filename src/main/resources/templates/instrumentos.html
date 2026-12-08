@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<div th:replace="~{cabecalho :: head}"></div>
+	<title>Crud Manager - Instrumentos</title>
+</head>
+<body>
+	<div class="container my-2">
+		<h1>Instrumentos</h1>
+		<div>
+			<a th:href="@{/instruments/form}"
+			   class="btn btn-primary btn-sm mb-3 float-right">
+			   Adicionar Instrumento
+			</a>
+		</div>
+		<table class="table table-striped table-responsive-md">
+			<thead>
+				<tr>
+					<th>Nome</th>
+					<th>Marca</th>
+					<th>Categoria</th>
+					<th>Estado de Conservação</th>
+					<th>Ações</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="instrument : ${instrumentsList}">
+					<td th:text="${instrument.name}"></td>
+					<td th:text="${instrument.brand}"></td>
+					<td th:text="${instrument.category}"></td>
+					<td th:text="${instrument.conservationState}"></td>
+					<td>
+						<a class="btn btn-primary" th:href="@{/instruments/update/{id}(id=${instrument.id})}">Alterar</a>
+						<a class="btn btn-danger" th:href="@{/instruments/delete/{id}(id=${instrument.id})}">Excluir</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</body>
+</html>

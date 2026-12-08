@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<div th:replace="cabecalho :: head"></div>
+	<title>Crud Manager - Compras</title>
+</head>
+<body>
+	<div class="container my-2">
+		<h1>Compras</h1>
+		<div>
+			<a th:href="@{/purchases/form}"
+			   class="btn btn-primary btn-sm mb-3 float-right">
+			   Registrar Compra
+			</a>
+			<a th:href="@{/}"
+			   class="btn btn-secondary btn-sm mb-3 mr-2 float-right">
+			   Início
+			</a>
+		</div>
+		<table class="table table-striped table-responsive-md">
+			<thead>
+				<tr>
+					<th>Data</th>
+					<th>Instrumento</th>
+					<th>Comprador</th>
+					<th>Quantidade</th>
+					<th>Valor Total</th>
+					<th>Pagamento</th>
+					<th>Ações</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="purchase : ${purchasesList}">
+					<td th:text="${#temporals.format(purchase.purchaseDate, 'dd/MM/yyyy')}"></td>
+					<td th:text="${purchase.instrument != null ? purchase.instrument.name : ''}"></td>
+					<td th:text="${purchase.user != null ? purchase.user.name : ''}"></td>
+					<td th:text="${purchase.quantity}"></td>
+					<td th:text="'R$ ' + ${purchase.totalValue}"></td>
+					<td th:text="${purchase.paymentMethod}"></td>
+					<td>
+						<a class="btn btn-primary" th:href="@{/purchases/update/{id}(id=${purchase.id})}">Alterar</a>
+						<a class="btn btn-danger" th:href="@{/purchases/delete/{id}(id=${purchase.id})}">Excluir</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</body>
+</html>

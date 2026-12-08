@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+	<meta charset="UTF-8">
+	<div th:replace="cabecalho :: head"></div>
+	<title>Crud Manager - Compra</title>
+</head>
+<body>
+	<div class="container my-2">
+		<h2>Registrar Compra</h2>
+		<form action="#" method="POST"
+		      th:action="@{/purchases/save}"
+		      th:object="${purchase}">
+
+			<input type="hidden" id="id" th:field="*{id}">
+
+			<label>Instrumento:</label>
+			<span th:if="${#fields.hasErrors('instrument')}" th:errors="*{instrument}" class="text-danger"></span>
+			<select class="form-control mb-4 col-4" th:field="*{instrument}">
+				<option value="">-- Selecione um instrumento --</option>
+				<option th:each="inst : ${instrumentsList}"
+				        th:value="${inst.id}"
+				        th:text="${inst.name + ' (' + inst.brand + ')'}">
+				</option>
+			</select>
+
+			<label>Usuário Comprador:</label>
+			<span th:if="${#fields.hasErrors('user')}" th:errors="*{user}" class="text-danger"></span>
+			<select class="form-control mb-4 col-4" th:field="*{user}">
+				<option value="">-- Selecione um usuário --</option>
+				<option th:each="u : ${usersList}"
+				        th:value="${u.id}"
+				        th:text="${u.name}">
+				</option>
+			</select>
+
+			<label>Data da Compra:</label>
+			<span th:if="${#fields.hasErrors('purchaseDate')}" th:errors="*{purchaseDate}" class="text-danger"></span>
+			<input type="date" class="form-control mb-4 col-4" th:field="*{purchaseDate}">
+
+			<label>Quantidade:</label>
+			<span th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}" class="text-danger"></span>
+			<input type="number" placeholder="Quantidade" class="form-control mb-4 col-4" th:field="*{quantity}">
+
+			<label>Valor Total (R$):</label>
+			<span th:if="${#fields.hasErrors('totalValue')}" th:errors="*{totalValue}" class="text-danger"></span>
+			<input type="number" step="0.01" placeholder="Ex: 1500.00" class="form-control mb-4 col-4" th:field="*{totalValue}">
+
+			<label>Forma de Pagamento:</label>
+			<span th:if="${#fields.hasErrors('paymentMethod')}" th:errors="*{paymentMethod}" class="text-danger"></span>
+			<select class="form-control mb-4 col-4" th:field="*{paymentMethod}">
+				<option value="">-- Selecione --</option>
+				<option value="PIX">PIX</option>
+				<option value="Cartão de Crédito">Cartão de Crédito</option>
+				<option value="Cartão de Débito">Cartão de Débito</option>
+				<option value="Boleto">Boleto</option>
+			</select>
+
+			<button type="submit" class="btn btn-info col-2">Salvar</button>
+		</form>
+		<hr>
+		<a class="btn btn-secondary" th:href="@{/purchases}">Voltar para Compras</a>
+	</div>
+</body>
+</html>

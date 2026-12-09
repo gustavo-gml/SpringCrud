@@ -6,24 +6,87 @@
 	<div th:replace="cabecalho :: head"></div>
 	<title>Crud Manager - Início</title>
 </head>
-<body>
-	<div class="container my-2">
-		<h1>Marketplace de Instrumentos Musicais</h1>
-		<p class="lead">Selecione uma das opções abaixo para gerenciar o sistema:</p>
-		<hr>
+<body class="bg-light">
+	<div class="container py-4">
+		<!-- Cabeçalho da Página -->
+		<div class="d-flex justify-content-between align-items-center mb-3">
+			<div>
+				<h1 class="mb-0">Marketplace de Instrumentos Musicais</h1>
+				<p class="text-muted mb-0">Painel de gerenciamento de catálogo, vendas e usuários</p>
+			</div>
+			<form th:action="@{/logout}" method="post">
+				<button type="submit" class="btn btn-outline-danger">Sair (Logout)</button>
+			</form>
+		</div>
+
+		<hr class="mb-4">
+
+		<!-- Grid de Cards das Entidades -->
+		<div class="row">
 		
-		<div class="mt-4">
-			<a th:href="@{/instruments}" class="btn btn-primary btn-lg mr-2">
-				Gerenciar Instrumentos
-			</a>
+		
+			<!--  Usuários -->
+			<div class="col-md-4 mb-4">
+				<div class="card h-100 shadow-sm border-secondary">
+					<div class="card-header bg-secondary text-white font-weight-bold">
+						Base de Clientes
+					</div>
+					<div class="card-body d-flex flex-column">
+						<h5 class="card-title">Usuários</h5>
+						<p class="card-text text-muted">
+							Gerencie os clientes e vendedores cadastrados no sistema juntamente com seus respectivos dados de endereço.
+						</p>
+						<div class="mt-auto">
+							<a th:href="@{/users}" class="btn btn-secondary btn-block w-100">
+								Acessar Usuários
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
 			
-			<a th:href="@{/purchases}" class="btn btn-info btn-lg mr-2">
-				Gerenciar Compras
-			</a>
 			
-			<a th:href="@{/users}" class="btn btn-secondary btn-lg">
-				Gerenciar Usuários
-			</a>
+			<!--  Instrumentos  -->
+			<div class="col-md-4 mb-4">
+				<div class="card h-100 shadow-sm border-primary">
+					<div class="card-header bg-primary text-white font-weight-bold">
+						Catálogo de Produtos
+					</div>
+					<div class="card-body d-flex flex-column">
+						<h5 class="card-title">Instrumentos</h5>
+						<p class="card-text text-muted">
+							Cadastre e gerencie os instrumentos musicais disponíveis na loja, informando nome, marca, categoria e estado de conservação.
+						</p>
+						<div class="mt-auto">
+							<a th:href="@{/instruments}" class="btn btn-primary btn-block w-100">
+								Acessar Instrumentos
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Card 2: Compras -->
+			<div class="col-md-4 mb-4">
+				<div class="card h-100 shadow-sm border-info">
+					<div class="card-header bg-info text-white font-weight-bold">
+						Operações Comerciais
+					</div>
+					<div class="card-body d-flex flex-column">
+						<h5 class="card-title">Compras</h5>
+						<p class="card-text text-muted">
+							Registre e acompanhe as vendas realizadas, vinculando um instrumento e um comprador com data, quantidade, valor e pagamento.
+						</p>
+						<div class="mt-auto">
+							<a th:href="@{/purchases}" class="btn btn-info btn-block w-100 text-white">
+								Acessar Compras
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			
 		</div>
 	</div>
 </body>

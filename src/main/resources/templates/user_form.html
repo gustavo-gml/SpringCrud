@@ -42,13 +42,11 @@
 			<span th:if="${#fields.hasErrors('address.zipCode')}" th:errors="*{address.zipCode}" class="text-danger"></span>
 			<input type="text" placeholder="CEP" class="form-control mb-4 col-4" th:field="*{address.zipCode}"> 
 						
-			<span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger"></span><!-- Os ths acessam com  contextos diferentes -->
-			<input type="text" placeholder="Nome" class="form-control mb-4 col-4" th:field="*{name}">
 			
 			<button type="submit" class="btn btn-info col-2">Salvar</button>
 		</form>
 		<hr>
-		<a class="btn btn-secondary" th:href="@{/users}">Usuários</a>
+		<a class="btn btn-secondary" th:href="@{/users}">Voltar para usuários</a>
 	</div>
 </body>
 </html>

@@ -22,7 +22,7 @@ public class DataBaseInitializer implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		// Inserir dados no banco de dados
-		
+		/*
 		//criando os bancos de dados
 		User william = new User();
 		william.setName("Willeam martins de Lima");
@@ -62,6 +62,7 @@ public class DataBaseInitializer implements CommandLineRunner {
 		for (User user : userRepository.findAll()) {
 			System.out.println(user.getName() + " " + user.getEmail() + " " + user.getAddress());
 		}
+		*/
 	}
 	
 	
